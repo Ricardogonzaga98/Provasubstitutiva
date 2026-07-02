@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="azul_principal">#1565C0</color>
+    <color name="azul_escuro">#0D47A1</color>
+    <color name="verde_tomado">#2E7D32</color>
+    <color name="vermelho_excluir">#C62828</color>
+    <color name="laranja_alerta">#EF6C00</color>
+    <color name="fundo_claro">#F5F7FA</color>
+    <color name="branco">#FFFFFF</color>
+    <color name="texto_principal">#1A1A1A</color>
+    <color name="texto_secundario">#4A4A4A</color>
+    <color name="cinza_borda">#DDDDDD</color>
+</resources>
