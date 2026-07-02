@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Meus Remédios</string>
+    <string name="titulo_lista">Meus Remédios</string>
+    <string name="titulo_cadastro">Cadastrar Remédio</string>
+    <string name="titulo_edicao">Editar Remédio</string>
+
+    <string name="label_nome">Nome do remédio</string>
+    <string name="label_dosagem">Dosagem (ex: 500mg)</string>
+    <string name="label_horario">Horário de uso</string>
+    <string name="hint_selecionar_horario">Toque para escolher o horário</string>
+
+    <string name="botao_salvar">Salvar</string>
+    <string name="botao_cancelar">Cancelar</string>
+    <string name="botao_adicionar">Adicionar remédio</string>
+    <string name="botao_editar">Editar</string>
+    <string name="botao_excluir">Excluir</string>
+
+    <string name="lista_vazia">Nenhum remédio cadastrado ainda.\nToque no botão + para adicionar.</string>
+    <string name="marcar_tomado">Já tomei</string>
+    <string name="status_tomado">Tomado às %1$s</string>
+    <string name="status_pendente">Ainda não tomado</string>
+
+    <string name="erro_nome_vazio">Digite o nome do remédio</string>
+    <string name="erro_dosagem_vazia">Digite a dosagem</string>
+    <string name="erro_horario_vazio">Escolha um horário</string>
+
+    <string name="confirmar_exclusao_titulo">Excluir remédio</string>
+    <string name="confirmar_exclusao_mensagem">Tem certeza que deseja excluir "%1$s"?</string>
+    <string name="sim">Sim</string>
+    <string name="nao">Não</string>
+
+    <string name="descricao_editar">Editar remédio</string>
+    <string name="descricao_excluir">Excluir remédio</string>
+    <string name="descricao_voltar">Voltar</string>
+</resources>
