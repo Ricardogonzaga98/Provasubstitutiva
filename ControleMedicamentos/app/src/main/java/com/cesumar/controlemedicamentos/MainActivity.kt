@@ -7,7 +7,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cesumar.controlemedicamentos.data.AppDatabase
-import com.cesumar.controlemedicamentos.data.Medicamento
+import com.cesumar.controlemedicamentos.data.Horario
+import com.cesumar.controlemedicamentos.data.HorarioDao
+import com.cesumar.controlemedicamentos.data.MedicamentoComHorarios
 import com.cesumar.controlemedicamentos.data.MedicamentoDao
 import com.cesumar.controlemedicamentos.databinding.ActivityMainBinding
 import kotlinx.coroutines.flow.collectLatest
@@ -18,13 +20,14 @@ import java.util.Locale
 
 /**
  * Tela inicial do aplicativo: exibe a lista de medicamentos cadastrados,
- * permite marcar como "tomado", editar, excluir e navegar para o
- * cadastro de um novo medicamento.
+ * permite marcar cada horário como "tomado", editar, excluir e navegar
+ * para o cadastro de um novo medicamento.
  */
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
-    private lateinit var dao: MedicamentoDao
+    private lateinit var medicamentoDao: MedicamentoDao
+    private lateinit var horarioDao: HorarioDao
     private lateinit var adapter: MedicamentoAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,7 +35,9 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        dao = AppDatabase.getInstance(applicationContext).medicamentoDao()
+        val database = AppDatabase.getInstance(applicationContext)
+        medicamentoDao = database.medicamentoDao()
+        horarioDao = database.horarioDao()
 
         configurarLista()
         configurarBotaoAdicionar()
@@ -41,9 +46,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun configurarLista() {
         adapter = MedicamentoAdapter(
-            aoMarcarTomado = { medicamento, marcado -> marcarComoTomado(medicamento, marcado) },
-            aoEditar = { medicamento -> abrirEdicao(medicamento) },
-            aoExcluir = { medicamento -> confirmarExclusao(medicamento) }
+            aoMarcarTomado = { horario, marcado -> marcarComoTomado(horario, marcado) },
+            aoEditar = { item -> abrirEdicao(item) },
+            aoExcluir = { item -> confirmarExclusao(item) }
         )
         binding.recyclerMedicamentos.layoutManager = LinearLayoutManager(this)
         binding.recyclerMedicamentos.adapter = adapter
@@ -62,7 +67,7 @@ class MainActivity : AppCompatActivity() {
      */
     private fun observarMedicamentos() {
         lifecycleScope.launch {
-            dao.listarTodos().collectLatest { lista ->
+            medicamentoDao.listarComHorarios().collectLatest { lista ->
                 val listaAtualizada = reiniciarStatusSeNovoDia(lista)
                 adapter.submitList(listaAtualizada)
                 binding.textListaVazia.visibility =
@@ -74,43 +79,46 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * Caso o medicamento tenha sido marcado como "tomado" em um dia anterior,
+     * Caso algum horário tenha sido marcado como "tomado" em um dia anterior,
      * reiniciamos o status para que o usuário possa marcá-lo novamente hoje.
      */
-    private fun reiniciarStatusSeNovoDia(lista: List<Medicamento>): List<Medicamento> {
+    private fun reiniciarStatusSeNovoDia(lista: List<MedicamentoComHorarios>): List<MedicamentoComHorarios> {
         val hoje = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Calendar.getInstance().time)
-        return lista.map { medicamento ->
-            if (medicamento.tomado && medicamento.dataUltimoTomado != hoje) {
-                val corrigido = medicamento.copy(tomado = false, dataUltimoTomado = null)
-                lifecycleScope.launch { dao.atualizar(corrigido) }
-                corrigido
-            } else {
-                medicamento
+        return lista.map { item ->
+            val horariosCorrigidos = item.horarios.map { horario ->
+                if (horario.tomado && horario.dataUltimoTomado != hoje) {
+                    val corrigido = horario.copy(tomado = false, dataUltimoTomado = null)
+                    lifecycleScope.launch { horarioDao.atualizar(corrigido) }
+                    corrigido
+                } else {
+                    horario
+                }
             }
+            item.copy(horarios = horariosCorrigidos)
         }
     }
 
-    private fun marcarComoTomado(medicamento: Medicamento, marcado: Boolean) {
+    private fun marcarComoTomado(horario: Horario, marcado: Boolean) {
         val hoje = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Calendar.getInstance().time)
-        val atualizado = medicamento.copy(
+        val atualizado = horario.copy(
             tomado = marcado,
             dataUltimoTomado = if (marcado) hoje else null
         )
-        lifecycleScope.launch { dao.atualizar(atualizado) }
+        lifecycleScope.launch { horarioDao.atualizar(atualizado) }
     }
 
-    private fun abrirEdicao(medicamento: Medicamento) {
+    private fun abrirEdicao(item: MedicamentoComHorarios) {
         val intent = Intent(this, CadastroActivity::class.java)
-        intent.putExtra(CadastroActivity.EXTRA_MEDICAMENTO_ID, medicamento.id)
+        intent.putExtra(CadastroActivity.EXTRA_MEDICAMENTO_ID, item.medicamento.id)
         startActivity(intent)
     }
 
-    private fun confirmarExclusao(medicamento: Medicamento) {
+    private fun confirmarExclusao(item: MedicamentoComHorarios) {
         AlertDialog.Builder(this)
             .setTitle(R.string.confirmar_exclusao_titulo)
-            .setMessage(getString(R.string.confirmar_exclusao_mensagem, medicamento.nome))
+            .setMessage(getString(R.string.confirmar_exclusao_mensagem, item.medicamento.nome))
             .setPositiveButton(R.string.sim) { _, _ ->
-                lifecycleScope.launch { dao.excluir(medicamento) }
+                lifecycleScope.launch { medicamentoDao.excluir(item.medicamento) }
             }
             .setNegativeButton(R.string.nao, null)
             .show()
