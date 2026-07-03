@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/fundo_claro"
@@ -103,16 +104,33 @@
                 android:textStyle="bold" />
 
             <Button
-                android:id="@+id/botaoEscolherHorario"
+                android:id="@+id/botaoAdicionarHorario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:backgroundTint="@color/branco"
                 android:minHeight="56dp"
-                android:text="@string/hint_selecionar_horario"
+                android:text="@string/botao_adicionar_horario"
                 android:textAllCaps="false"
                 android:textColor="@color/azul_principal"
                 android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/textNenhumHorario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/nenhum_horario_adicionado"
+                android:textColor="@color/texto_secundario"
+                android:textSize="16sp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerHorarios"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:nestedScrollingEnabled="false"
+                tools:listitem="@layout/item_horario_chip" />
 
             <!-- Botões de ação -->
             <LinearLayout

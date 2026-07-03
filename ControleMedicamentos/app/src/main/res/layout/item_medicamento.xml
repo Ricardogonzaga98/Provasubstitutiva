@@ -18,83 +18,47 @@
         android:orientation="vertical"
         android:padding="18dp">
 
-        <!-- Nome e horário -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/textNome"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/texto_principal"
-                    android:textSize="22sp"
-                    android:textStyle="bold"
-                    tools:text="Losartana" />
-
-                <TextView
-                    android:id="@+id/textDosagem"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textColor="@color/texto_secundario"
-                    android:textSize="18sp"
-                    tools:text="50mg" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/textHorario"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@color/azul_principal"
-                android:paddingStart="14dp"
-                android:paddingTop="8dp"
-                android:paddingEnd="14dp"
-                android:paddingBottom="8dp"
-                android:textColor="@color/branco"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                tools:text="08:00" />
-        </LinearLayout>
-
-        <!-- Status de tomado -->
+        <!-- Nome e dosagem -->
         <TextView
-            android:id="@+id/textStatus"
+            android:id="@+id/textNome"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:textSize="16sp"
-            tools:text="Ainda não tomado" />
+            android:textColor="@color/texto_principal"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            tools:text="Losartana" />
+
+        <TextView
+            android:id="@+id/textDosagem"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/texto_secundario"
+            android:textSize="18sp"
+            tools:text="50mg" />
+
+        <!-- Um ou mais horários de uso, cada um com seu próprio status -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerHorarios"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:nestedScrollingEnabled="false"
+            tools:itemCount="2"
+            tools:listitem="@layout/item_horario_status" />
 
         <!-- Botões de ação -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
+            android:gravity="end"
             android:orientation="horizontal">
-
-            <com.google.android.material.checkbox.MaterialCheckBox
-                android:id="@+id/checkTomado"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:buttonTint="@color/verde_tomado"
-                android:text="@string/marcar_tomado"
-                android:textColor="@color/texto_principal"
-                android:textSize="18sp" />
 
             <ImageButton
                 android:id="@+id/botaoEditar"
                 android:layout_width="52dp"
                 android:layout_height="52dp"
-                android:layout_marginStart="8dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/descricao_editar"
                 android:src="@android:drawable/ic_menu_edit"
