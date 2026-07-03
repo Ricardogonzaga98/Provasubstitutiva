@@ -12,10 +12,11 @@ import androidx.room.RoomDatabase
  * instância do banco durante todo o ciclo de vida do app, evitando
  * problemas de concorrência e consumo desnecessário de memória.
  */
-@Database(entities = [Medicamento::class], version = 1, exportSchema = false)
+@Database(entities = [Medicamento::class, Horario::class], version = 2, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun medicamentoDao(): MedicamentoDao
+    abstract fun horarioDao(): HorarioDao
 
     companion object {
         @Volatile
@@ -27,7 +28,12 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "controle_medicamentos_db"
-                ).build()
+                )
+                    // Introdução da tabela de horários (múltiplos horários por
+                    // medicamento); como o app ainda não está em produção,
+                    // recriar o banco é mais simples que escrever uma migração.
+                    .fallbackToDestructiveMigration()
+                    .build()
                 INSTANCE = instancia
                 instancia
             }

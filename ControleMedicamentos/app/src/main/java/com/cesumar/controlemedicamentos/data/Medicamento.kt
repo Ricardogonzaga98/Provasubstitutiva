@@ -6,8 +6,8 @@ import androidx.room.PrimaryKey
 /**
  * Representa um medicamento cadastrado pelo usuário.
  *
- * Cada registro guarda o nome, a dosagem, o horário de uso (formato HH:mm)
- * e se o medicamento já foi marcado como "tomado" no dia atual.
+ * Os horários de uso (um ou mais por dia) ficam na tabela relacionada
+ * [Horario], já que um medicamento pode ter várias tomadas ao longo do dia.
  */
 @Entity(tableName = "medicamentos")
 data class Medicamento(
@@ -16,15 +16,5 @@ data class Medicamento(
 
     val nome: String,
 
-    val dosagem: String,
-
-    // Horário armazenado como texto no formato HH:mm (ex: "08:30")
-    val horario: String,
-
-    // Indica se o usuário já marcou este medicamento como tomado hoje
-    val tomado: Boolean = false,
-
-    // Guarda a data (yyyy-MM-dd) em que o medicamento foi marcado como tomado,
-    // usada para reiniciar o status automaticamente em um novo dia.
-    val dataUltimoTomado: String? = null
+    val dosagem: String
 )
