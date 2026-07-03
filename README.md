@@ -25,17 +25,4 @@ que contém o projeto Android completo (Gradle + Kotlin).
 - **ViewBinding** (sem findViewById)
 - **Kotlin Coroutines + Flow** para atualização automática da lista
 - **Material Components** para os componentes visuais
-
-## Como abrir no Android Studio
-
-1. Abra o Android Studio
-2. **File > Open** e selecione a pasta `ControleMedicamentos`
-3. Aguarde o Gradle sincronizar
-4. Rode o app em um emulador ou dispositivo físico (botão ▶ "Run")
-
-Requisitos mínimos: Android 7.0 (API 24) ou superior.
-
-## Autor
-
-Projeto desenvolvido para a disciplina de Desenvolvimento Mobile —
-Faculdade Cesumar de Londrina (Unicesumar).
+.
